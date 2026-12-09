@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blocked</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #0a1628 0%, #12253f 45%, #1a3358 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .moon {
+      position: absolute;
+      top: 7%;
+      right: 11%;
+      width: 68px;
+      height: 68px;
+      background: #f5f0d8;
+      border-radius: 50%;
+      box-shadow: 0 0 35px 8px rgba(245, 240, 216, 0.28);
+    }
+    .moon::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 13px;
+      width: 54px;
+      height: 54px;
+      background: #0a1628;
+      border-radius: 50%;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 5.2vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+    }
+
+    p {
+      font-size: clamp(0.98rem, 3.1vw, 1.22rem);
+      line-height: 1.55;
+      opacity: 0.92;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.35);
+    }
+
+    .dog-area {
+      margin-top: 42px;
+      position: relative;
+      width: 280px;
+      height: 210px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .horizon {
+      position: absolute;
+      bottom: 52px;
+      left: -20px;
+      right: -20px;
+      height: 3px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 14px rgba(255,255,255,0.45);
+      z-index: 2;
+    }
+
+    .dog {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 200px;
+      z-index: 1;
+    }
+
+    @media (max-width: 420px) {
+      .moon { width: 48px; height: 48px; top: 5%; right: 7%; }
+      .moon::after { width: 38px; height: 38px; top: 5px; left: 9px; }
+      .dog-area { width: 230px; height: 180px; }
+      .dog { width: 200px; height: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <div class="content">
+    <h1>Did you misspell “Bluey”?</h1>
+    <p>Whatever you wanted to see,<br>an adult decided you really shouldn’t.</p>
+
+    <div class="dog-area">
+      <div class="horizon"></div>
+      <svg class="dog" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft shadow -->
+        <ellipse cx="120" cy="185" rx="85" ry="12" fill="rgba(0,0,0,0.25)"/>
+
+        <!-- Body (peeking) -->
+        <ellipse cx="120" cy="175" rx="95" ry="45" fill="#5BA4D9"/>
+
+        <!-- Head -->
+        <ellipse cx="120" cy="100" rx="72" ry="68" fill="#5BA4D9"/>
+
+        <!-- Darker ear/head patches -->
+        <ellipse cx="78" cy="82" rx="32" ry="36" fill="#3A7BB0"/>
+        <ellipse cx="165" cy="80" rx="26" ry="30" fill="#3A7BB0"/>
+
+        <!-- Left ear -->
+        <ellipse cx="52" cy="55" rx="24" ry="36" fill="#3A7BB0" transform="rotate(-18 52 55)"/>
+        <!-- Right ear -->
+        <ellipse cx="188" cy="55" rx="24" ry="36" fill="#3A7BB0" transform="rotate(18 188 55)"/>
+
+        <!-- Inner ears -->
+        <ellipse cx="52" cy="58" rx="12" ry="20" fill="#F5D98A" transform="rotate(-18 52 58)"/>
+        <ellipse cx="188" cy="58" rx="12" ry="20" fill="#F5D98A" transform="rotate(18 188 58)"/>
+
+        <!-- Muzzle -->
+        <ellipse cx="120" cy="122" rx="36" ry="28" fill="#F5D98A"/>
+
+        <!-- Nose -->
+        <ellipse cx="120" cy="112" rx="12" ry="9" fill="#2a2a2a"/>
+
+        <!-- Eyes whites -->
+        <circle cx="92" cy="88" r="13" fill="white"/>
+        <circle cx="148" cy="88" r="13" fill="white"/>
+
+        <!-- Pupils -->
+        <circle cx="94" cy="90" r="7" fill="#1a1a1a"/>
+        <circle cx="150" cy="90" r="7" fill="#1a1a1a"/>
+
+        <!-- Eye shine -->
+        <circle cx="97" cy="87" r="2.5" fill="white"/>
+        <circle cx="153" cy="87" r="2.5" fill="white"/>
+
+        <!-- Smile -->
+        <path d="M100 135 Q120 150 140 135" stroke="#2a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Small freckles / details -->
+        <circle cx="105" cy="128" r="2" fill="#e8c878"/>
+        <circle cx="135" cy="130" r="1.8" fill="#e8c878"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.2 + 0.6;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 70 + '%';
+      s.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+      container.appendChild(s);
+    }
+  </script>
+</body>
+</html>
